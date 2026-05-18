@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Memory Game</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="index.js"></script>
+</head>
+<body class="light-theme">
+
+  <!-- WIN / LOSE OVERLAY -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div id="overlayBadge" class="overlay-badge win-badge">WIN</div>
+      <h2 id="overlayTitle">You Win!</h2>
+      <p id="overlayMsg"></p>
+      <div class="overlay-stats">
+        <div class="ostat"><span id="oClicks">0</span><label>Clicks</label></div>
+        <div class="ostat"><span id="oMatched">0</span><label>Matched</label></div>
+        <div class="ostat"><span id="oTime">0</span><label>Seconds Left</label></div>
+      </div>
+      <button id="overlayBtn" class="btn btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="pokeball-logo">
+          <div class="pbl-top"></div>
+          <div class="pbl-band"><div class="pbl-btn"></div></div>
+          <div class="pbl-bot"></div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">POKEMON</span>
+          <span class="logo-sub">MEMORY GAME</span>
+        </div>
+      </div>
+      <button id="themeToggle" class="btn btn-icon" title="Toggle theme">
+        <span class="theme-icon-light">DARK</span>
+        <span class="theme-icon-dark hidden">LIGHT</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT PANEL -->
+    <aside class="left-panel">
+
+      <div class="panel-section">
+        <h3 class="section-title">Difficulty</h3>
+        <div class="diff-group">
+          <button class="diff-btn active" data-diff="easy">
+            <span class="diff-name">Easy</span>
+            <span class="diff-info">3 pairs • 60s</span>
+          </button>
+          <button class="diff-btn" data-diff="medium">
+            <span class="diff-name">Medium</span>
+            <span class="diff-info">6 pairs • 90s</span>
+          </button>
+          <button class="diff-btn" data-diff="hard">
+            <span class="diff-name">Hard</span>
+            <span class="diff-info">10 pairs • 120s</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="section-title">Controls</h3>
+        <div class="control-btns">
+          <button id="startBtn" class="btn btn-primary">Start Game</button>
+          <button id="resetBtn" class="btn btn-secondary">Reset</button>
+          <button id="powerupBtn" class="btn btn-powerup" title="Reveals all cards for 3 seconds">
+            Power-Up
+            <span class="powerup-badge" id="powerupCount">1</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="section-title">Status</h3>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="clicks">0</span>
+            <span class="stat-label">Clicks</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="matched">0</span>
+            <span class="stat-label">Matched</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="pairsLeft">0</span>
+            <span class="stat-label">Pairs Left</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="total">0</span>
+            <span class="stat-label">Total Pairs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="section-title">Timer</h3>
+        <div class="timer-display">
+          <span id="timer">0</span>
+          <span class="timer-unit">seconds</span>
+        </div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timerBar"></div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- GAME AREA -->
+    <div class="game-area">
+
+      <!-- LOADING SPINNER -->
+      <div id="spinner" class="spinner-wrap hidden">
+        <div class="spinner-ring"></div>
+        <p class="spinner-text">Loading Pokemon...</p>
+      </div>
+
+      <!-- CARD GRID -->
+      <div id="game_grid"></div>
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-pokeball">
+          <div class="pbl-top"></div>
+          <div class="pbl-band"><div class="pbl-btn"></div></div>
+          <div class="pbl-bot"></div>
+        </div>
+        <p class="empty-title">Ready to Play?</p>
+        <p class="empty-sub">Choose a difficulty and press Start Game to begin.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>Built with <a href="https://pokeapi.co" target="_blank">PokéAPI</a> - COMP 2537 Assignment 3</p>
+  </footer>
+
+</body>
+</html>
